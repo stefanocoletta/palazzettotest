@@ -13,7 +13,7 @@
    photos.forEach((photo,i) => { photo.hidden = i >= 4; });
    const more = document.createElement('button');
    more.type = 'button'; more.className = 'room-photos-more';
-   more.innerHTML = '<span class="room-photos-more__circle" aria-hidden="true">&#8594;</span>';
+   more.innerHTML = '<span class="room-photos-more__circle" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></span>';
    more.addEventListener('click', () => {
     document.querySelector('[data-photo-lightbox]').addEventListener('close', () => more.focus({preventScroll:true}), {once:true});
     photos[4].querySelector('img').click();

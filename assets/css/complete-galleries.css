@@ -58,3 +58,9 @@
 .room-photos-more:hover { background: rgba(32,27,22,.45); }
 .room-photos-more:focus-visible { outline: 2px solid #fff8eb; outline-offset: -5px; }
 @media(prefers-reduced-motion:reduce) { .room-photos-more { transition: none; } }
+.photo-lightbox__nav { display: grid; place-items: center; padding: 0; -webkit-tap-highlight-color: transparent; }
+.photo-lightbox__nav svg, .room-photos-more__circle svg {
+ display: block; width: 20px; height: 20px; fill: none; stroke: currentColor;
+ stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.room-photos-more__circle svg { width: 22px; height: 22px; }

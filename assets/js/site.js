@@ -134,7 +134,7 @@
   });
 
   const core = document.createElement("script");
-  core.src = "assets/js/site-core.js?v=photos-20261213";
+  core.src = "assets/js/site-core.js?v=fade-20261213";
   core.async = false;
   document.head.appendChild(core);
 })();

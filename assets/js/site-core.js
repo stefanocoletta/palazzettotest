@@ -199,6 +199,13 @@ let lightboxPhotos = [];
 let lightboxIndex = 0;
 let lightboxTrigger = null;
 let lightboxSwipeStart = null;
+let photoTransitionId = 0;
+const lightboxFigure = lightboxImage?.closest('figure');
+function resetPhotoTransition() {
+  photoTransitionId++;
+  lightboxFigure?.getAnimations().forEach(animation => animation.cancel());
+  if (lightboxFigure) lightboxFigure.style.opacity = '1';
+}
 
 function photoCaption(image) {
   if (image.closest('.complete-gallery')) {
@@ -230,14 +237,34 @@ function updateLightbox() {
   });
 }
 
-function moveLightbox(direction) {
+async function moveLightbox(direction) {
   if (lightboxPhotos.length < 2) return;
+  resetPhotoTransition();
+  const transitionId = photoTransitionId;
   lightboxIndex = (lightboxIndex + direction + lightboxPhotos.length) % lightboxPhotos.length;
+  const fade = lightboxFigure && matchMedia('(min-width: 1000px) and (hover: hover) and (prefers-reduced-motion: no-preference)').matches;
+  if (!fade) { updateLightbox(); return; }
+  const target = lightboxPhotos[lightboxIndex];
+  const preload = new Image();
+  preload.src = target.dataset.fullSrc || target.currentSrc || target.src;
+  try { await preload.decode(); } catch { return; }
+  if (transitionId !== photoTransitionId || !photoLightbox.open) return;
+  try {
+    await lightboxFigure.animate([{opacity:1},{opacity:0}], {duration:120,easing:'ease-in',fill:'forwards'}).finished;
+  } catch { return; }
+  if (transitionId !== photoTransitionId || !photoLightbox.open) return;
   updateLightbox();
+  try { await lightboxImage.decode(); } catch { /* Continue restoring visibility. */ }
+  if (transitionId !== photoTransitionId || !photoLightbox.open) return;
+  try {
+    await lightboxFigure.animate([{opacity:0},{opacity:1}], {duration:180,easing:'ease-out',fill:'forwards'}).finished;
+  } catch { return; }
+  if (transitionId === photoTransitionId) resetPhotoTransition();
 }
 
 function openLightbox(image) {
   if (!photoLightbox || !image) return;
+  resetPhotoTransition();
   const group = image.closest(".gallery-carousel, .room-gallery, .common-area-gallery, .palazzetto-still, .context-gallery");
   lightboxPhotos = Array.from(group?.querySelectorAll("img") || [image]);
   lightboxIndex = Math.max(0, lightboxPhotos.indexOf(image));
@@ -283,6 +310,7 @@ photoLightbox?.addEventListener("touchend", (event) => {
 }, { passive: true });
 photoLightbox?.addEventListener("touchcancel", () => { lightboxSwipeStart = null; });
 photoLightbox?.addEventListener("close", () => {
+  resetPhotoTransition();
   document.body.classList.remove("is-locked");
   lightboxImage?.removeAttribute("src");
   lightboxTrigger?.focus();
