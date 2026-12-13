@@ -18,7 +18,6 @@
       90,
       91,
       92,
-      89,
       88,
       13,
       20,
@@ -167,6 +166,8 @@
         "source_file": "1-8.jpg",
         "drive_id": "1HCbgrYk4i6lZ2KCD4X5gEGAkvPpuC-DX"
       }
-    ]
+    ],
+    "followup_removed_gallery_position": 17,
+    "followup_removed_image_number": 89
   }
 }
