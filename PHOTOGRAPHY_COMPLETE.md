@@ -1,0 +1,31 @@
+# Complete photographer collection - 13 December 2026
+
+All 98 client-supplied photographs are included once in the inline galleries.
+No colour grading, retouching, generative changes, or cropping was applied.
+Originals are exported to 2000px WebP for the viewer and 640px WebP thumbnails.
+Only five room previews or six shared-space previews are initially displayed;
+the button reveals the entire collection. The viewer can navigate the full set.
+
+- La dimora: 28 exterior, entrance and shared staircase photographs.
+- Servizi: 18 kitchen, dining and common-area photographs.
+- Stanza del Mappamondo: 24 bedroom, entrance and private bathroom photographs.
+- Stanza del Belvedere Farnese: 28 bedroom, entrance and private bathroom photographs.
+
+`assets/img/photographer/catalogue.json` records every source image number in
+display order. `01.webp` corresponds to the photographer's `1-1.jpg`, etc.
+No gallery photo is repeated across pages. Page banners can reuse an appropriate
+photograph; they are contextual backgrounds rather than duplicate gallery entries.
+
+The existing open-door entrance photograph remains unchanged. The hero video,
+drone film, brand assets and nine Palazzo Farnese/context photographs are unchanged.
+
+## Verification
+
+- All 98 source numbers are present exactly once across the four galleries.
+- All 196 image exports decode correctly; the complete collection is about 16.5 MB.
+- Automated browser checks passed in Chrome and WebKit at 393, 390, 768 and
+  1440 pixels wide. This is browser emulation, not a physical iPhone test.
+- Checked reveal/collapse, every thumbnail, full-size image loading, previous/
+  next/close controls, viewer bounds, scroll unlock, preserved entrance viewer,
+  no horizontal overflow, no script errors, and all five language selections.
+- Mobile and desktop screenshots were reviewed for proportions and image framing.

@@ -201,6 +201,10 @@ let lightboxTrigger = null;
 let lightboxSwipeStart = null;
 
 function photoCaption(image) {
+  if (image.closest('.complete-gallery')) {
+    const figure = image.closest('figure');
+    return `${figure.querySelector('[data-photo-label]').textContent} · ${figure.querySelector('.photo-number').textContent}`;
+  }
   const visibleCaption = image.closest("figure")?.querySelector("figcaption")?.textContent?.trim();
   return visibleCaption || image.alt || "";
 }

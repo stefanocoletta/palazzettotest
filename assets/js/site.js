@@ -72,7 +72,7 @@
     const dimoraHeroPhoto = dimoraHero?.querySelector(".page-hero__photo");
     if (dimoraHero && dimoraHeroPhoto) {
       dimoraHero.classList.add("page-hero--lane");
-      dimoraHeroPhoto.src = "assets/img/real/14-view-to-lane.webp";
+      dimoraHeroPhoto.src = "assets/img/photographer/94.webp";
       dimoraHeroPhoto.alt = "";
       dimoraHeroPhoto.removeAttribute("srcset");
     }
@@ -134,7 +134,7 @@
   });
 
   const core = document.createElement("script");
-  core.src = "assets/js/site-core.js?v=email-20261120";
+  core.src = "assets/js/site-core.js?v=photos-20261213";
   core.async = false;
   document.head.appendChild(core);
 })();

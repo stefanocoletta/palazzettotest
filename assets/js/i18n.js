@@ -11,6 +11,7 @@
 
   // Italian source, followed by English, French, Spanish and German.
   const rows = [
+    ["L’ingresso, le scale e il borgo intorno alla dimora.", "The entrance, stairways and village around the house.", "L’entrée, les escaliers et le village autour de la demeure.", "La entrada, las escaleras y el pueblo que rodea la casa.", "Der Eingang, die Treppen und das Dorf rund um das Haus."],
     ["Alloggio per uso turistico", "Accommodation for tourist use", "Hébergement à usage touristique", "Alojamiento de uso turístico", "Unterkunft zur touristischen Nutzung"],
     ["Alloggio turistico · Caprarola (VT) · Tuscia", "Tourist accommodation · Caprarola (VT) · Tuscia", "Hébergement touristique · Caprarola (VT) · Tuscia", "Alojamiento turístico · Caprarola (VT) · Tuscia", "Touristenunterkunft · Caprarola (VT) · Tuscia"],
     ["Il Palazzetto Farnese · Alloggio turistico", "Il Palazzetto Farnese · Tourist accommodation", "Il Palazzetto Farnese · Hébergement touristique", "Il Palazzetto Farnese · Alojamiento turístico", "Il Palazzetto Farnese · Touristenunterkunft"],
