@@ -64,3 +64,25 @@
  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
 }
 .room-photos-more__circle svg { width: 22px; height: 22px; }
+/* Shared spaces use the same compact composition as the rooms. */
+#gallery-dimora, .common-area-gallery.complete-gallery {
+ grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+ gap: 10px !important;
+}
+#gallery-dimora { max-width: 1000px; margin-inline: auto; }
+#gallery-dimora figure, .common-area-gallery.complete-gallery figure {
+ position: relative; aspect-ratio: 16 / 10 !important; overflow: hidden !important;
+}
+#gallery-dimora figure:first-child, .common-area-gallery.complete-gallery figure:first-child { grid-column: 1 / -1 !important; }
+#gallery-dimora figure img, .common-area-gallery.complete-gallery figure img {
+ height: 100% !important; aspect-ratio: auto !important;
+}
+#gallery-dimora figcaption, .common-area-gallery.complete-gallery figcaption { display: none !important; }
+[data-compact-preview] figure[hidden] { display: none !important; }
+.has-more-photos::after { display: none !important; }
+.context-section .context-gallery { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.context-section .room-photos-more { bottom: auto; height: auto; aspect-ratio: 3 / 2; }
+@media(max-width:600px) {
+ .context-section .context-gallery { gap: 10px; }
+ .context-section .context-gallery figcaption { font-size: .8rem; }
+}

@@ -6,7 +6,8 @@ Originals are exported to 2000px WebP for the viewer and 640px WebP thumbnails.
 Rooms use the original compact composition: one large photograph and three
 thumbnails. The last thumbnail has a translucent overlay and circled right arrow
 that opens the remaining photographs in the fullscreen viewer. Shared-space
-galleries show six previews and a button to reveal the entire collection.
+galleries now use this same compact layout. The cultural gallery shows three
+previews with the same overlay on the last, retaining all nine photographs.
 The viewer can navigate the full set in every gallery.
 
 - La dimora: 28 exterior, entrance and shared staircase photographs.
