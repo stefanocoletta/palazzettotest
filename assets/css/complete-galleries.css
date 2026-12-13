@@ -35,3 +35,26 @@
  .complete-gallery, .room-showcase .complete-gallery { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 20px 12px !important; }
  .complete-gallery figcaption { font-size: 11px !important; }
 }
+/* Compact room composition: one lead image, three previews, full set in viewer. */
+.room-showcase .room-gallery.complete-gallery {
+ grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+ gap: 10px !important;
+}
+.room-gallery.complete-gallery figure { position: relative; aspect-ratio: 16 / 10 !important; overflow: hidden !important; }
+.room-gallery.complete-gallery figure:first-child { grid-column: 1 / -1 !important; }
+.room-gallery.complete-gallery figure img { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; }
+.room-gallery.complete-gallery figcaption { display: none !important; }
+.room-photos-more {
+ position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+ display: grid; place-items: center; padding: 0; cursor: pointer;
+ color: #fff8eb; background: rgba(32,27,22,.34);
+ transition: background .2s ease; -webkit-tap-highlight-color: transparent;
+}
+.room-photos-more__circle {
+ display: grid; place-items: center; width: clamp(36px,4vw,52px); aspect-ratio: 1;
+ border: 1px solid rgba(255,248,235,.85); border-radius: 50%;
+ font: 300 27px/1 Arial,sans-serif; background: rgba(32,27,22,.12);
+}
+.room-photos-more:hover { background: rgba(32,27,22,.45); }
+.room-photos-more:focus-visible { outline: 2px solid #fff8eb; outline-offset: -5px; }
+@media(prefers-reduced-motion:reduce) { .room-photos-more { transition: none; } }
